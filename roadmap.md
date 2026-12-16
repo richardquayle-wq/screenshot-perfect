@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Phase 1: Foundation (structure, database, sign-in, roles, navigation, design, fictional data)
+- [x] Phase 1: Foundation (structure, database, sign-in, roles, navigation, design, fictional data)
 - [ ] Phase 2: Student registration
 - [ ] Phase 3: Ticketing
 - [ ] Phase 4: Ticket scanning

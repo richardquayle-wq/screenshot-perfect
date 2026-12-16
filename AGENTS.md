@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Access is enforced in the database (row-level security plus `has_role`-style helper functions); route guards and hidden menu items are convenience only. Why: the owner requires server-enforced role-based access.
+- Portals and which roles open them are defined once in `src/lib/roles.ts`; each portal is a route under `src/routes/_authenticated/` guarded with `canOpenPortal`. Why: one source of truth for navigation and guards.
+- Portal pages read data with the browser client as the signed-in user (`src/lib/portal-queries.ts`); multi-step changes (allocate, issue, scan, check in) go in database functions run in one transaction. Why: capacity and duplicate-scan rules must be atomic.
+- Schema changes go through the migration tool; fictional demo rows are loaded with data statements, flagged `is_demo`, never created on page load. Why: keeps demo data repeatable and labelled.
+- Demo sign-in accounts are listed in `src/lib/demo-accounts.ts`; public sign-up is disabled. Why: owner chose ready-made demo accounts only.
+- Ceremony times are stored in UTC and always formatted with the venue's time zone via `src/lib/format.ts`. Why: overseas ceremonies must show local time.
