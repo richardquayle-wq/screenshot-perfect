@@ -54,6 +54,13 @@ export type Database = {
             foreignKeyName: "academic_dress_orders_registration_id_fkey"
             columns: ["registration_id"]
             isOneToOne: false
+            referencedRelation: "registration_overview"
+            referencedColumns: ["registration_id"]
+          },
+          {
+            foreignKeyName: "academic_dress_orders_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
             referencedRelation: "registrations"
             referencedColumns: ["id"]
           },
@@ -181,6 +188,13 @@ export type Database = {
           status?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "accessibility_requests_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
+            referencedColumns: ["registration_id"]
+          },
           {
             foreignKeyName: "accessibility_requests_registration_id_fkey"
             columns: ["registration_id"]
@@ -389,11 +403,25 @@ export type Database = {
             referencedColumns: ["ceremony_id"]
           },
           {
+            foreignKeyName: "graduand_checkins_ceremony_id_fkey"
+            columns: ["ceremony_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
+            referencedColumns: ["ceremony_id"]
+          },
+          {
             foreignKeyName: "graduand_checkins_device_id_fkey"
             columns: ["device_id"]
             isOneToOne: false
             referencedRelation: "scanner_devices"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "graduand_checkins_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: true
+            referencedRelation: "registration_overview"
+            referencedColumns: ["registration_id"]
           },
           {
             foreignKeyName: "graduand_checkins_registration_id_fkey"
@@ -497,6 +525,13 @@ export type Database = {
             referencedRelation: "ceremony_summaries"
             referencedColumns: ["ceremony_id"]
           },
+          {
+            foreignKeyName: "honorary_graduates_proposed_ceremony_id_fkey"
+            columns: ["proposed_ceremony_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
+            referencedColumns: ["ceremony_id"]
+          },
         ]
       }
       notifications: {
@@ -587,6 +622,13 @@ export type Database = {
             referencedColumns: ["ceremony_id"]
           },
           {
+            foreignKeyName: "operational_tasks_ceremony_id_fkey"
+            columns: ["ceremony_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
+            referencedColumns: ["ceremony_id"]
+          },
+          {
             foreignKeyName: "operational_tasks_honorary_graduate_id_fkey"
             columns: ["honorary_graduate_id"]
             isOneToOne: false
@@ -626,11 +668,17 @@ export type Database = {
           confirmed_at: string | null
           created_at: string
           declined_at: string | null
+          deferral_decided_at: string | null
+          deferral_decided_by: string | null
+          deferral_decision_note: string | null
+          deferral_reason: string | null
+          deferral_requested_at: string | null
           exception_note: string | null
           guest_tickets_required: number | null
           id: string
           registration_code: string
           status: string
+          status_before_deferral: string | null
           student_id: string
           updated_at: string
         }
@@ -640,11 +688,17 @@ export type Database = {
           confirmed_at?: string | null
           created_at?: string
           declined_at?: string | null
+          deferral_decided_at?: string | null
+          deferral_decided_by?: string | null
+          deferral_decision_note?: string | null
+          deferral_reason?: string | null
+          deferral_requested_at?: string | null
           exception_note?: string | null
           guest_tickets_required?: number | null
           id?: string
           registration_code?: string
           status?: string
+          status_before_deferral?: string | null
           student_id: string
           updated_at?: string
         }
@@ -653,11 +707,17 @@ export type Database = {
           confirmed_at?: string | null
           created_at?: string
           declined_at?: string | null
+          deferral_decided_at?: string | null
+          deferral_decided_by?: string | null
+          deferral_decision_note?: string | null
+          deferral_reason?: string | null
+          deferral_requested_at?: string | null
           exception_note?: string | null
           guest_tickets_required?: number | null
           id?: string
           registration_code?: string
           status?: string
+          status_before_deferral?: string | null
           student_id?: string
           updated_at?: string
         }
@@ -674,6 +734,13 @@ export type Database = {
             columns: ["ceremony_id"]
             isOneToOne: false
             referencedRelation: "ceremony_summaries"
+            referencedColumns: ["ceremony_id"]
+          },
+          {
+            foreignKeyName: "registrations_ceremony_id_fkey"
+            columns: ["ceremony_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
             referencedColumns: ["ceremony_id"]
           },
           {
@@ -883,6 +950,13 @@ export type Database = {
             referencedColumns: ["ceremony_id"]
           },
           {
+            foreignKeyName: "staff_participations_ceremony_id_fkey"
+            columns: ["ceremony_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
+            referencedColumns: ["ceremony_id"]
+          },
+          {
             foreignKeyName: "staff_participations_staff_id_fkey"
             columns: ["staff_id"]
             isOneToOne: false
@@ -987,6 +1061,20 @@ export type Database = {
             referencedColumns: ["ceremony_id"]
           },
           {
+            foreignKeyName: "supervisor_overrides_ceremony_id_fkey"
+            columns: ["ceremony_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
+            referencedColumns: ["ceremony_id"]
+          },
+          {
+            foreignKeyName: "supervisor_overrides_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
+            referencedColumns: ["registration_id"]
+          },
+          {
             foreignKeyName: "supervisor_overrides_registration_id_fkey"
             columns: ["registration_id"]
             isOneToOne: false
@@ -1035,6 +1123,13 @@ export type Database = {
             columns: ["ceremony_id"]
             isOneToOne: false
             referencedRelation: "ceremony_summaries"
+            referencedColumns: ["ceremony_id"]
+          },
+          {
+            foreignKeyName: "supplier_assignments_ceremony_id_fkey"
+            columns: ["ceremony_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
             referencedColumns: ["ceremony_id"]
           },
           {
@@ -1088,6 +1183,13 @@ export type Database = {
             columns: ["ceremony_id"]
             isOneToOne: false
             referencedRelation: "ceremony_summaries"
+            referencedColumns: ["ceremony_id"]
+          },
+          {
+            foreignKeyName: "supplier_exports_ceremony_id_fkey"
+            columns: ["ceremony_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
             referencedColumns: ["ceremony_id"]
           },
           {
@@ -1207,6 +1309,20 @@ export type Database = {
             referencedColumns: ["ceremony_id"]
           },
           {
+            foreignKeyName: "ticket_allocations_ceremony_id_fkey"
+            columns: ["ceremony_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
+            referencedColumns: ["ceremony_id"]
+          },
+          {
+            foreignKeyName: "ticket_allocations_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
+            referencedColumns: ["registration_id"]
+          },
+          {
             foreignKeyName: "ticket_allocations_registration_id_fkey"
             columns: ["registration_id"]
             isOneToOne: false
@@ -1266,6 +1382,13 @@ export type Database = {
             referencedRelation: "ceremony_summaries"
             referencedColumns: ["ceremony_id"]
           },
+          {
+            foreignKeyName: "ticket_categories_ceremony_id_fkey"
+            columns: ["ceremony_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
+            referencedColumns: ["ceremony_id"]
+          },
         ]
       }
       ticket_entitlements: {
@@ -1292,6 +1415,13 @@ export type Database = {
           standard_entitled?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "ticket_entitlements_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: true
+            referencedRelation: "registration_overview"
+            referencedColumns: ["registration_id"]
+          },
           {
             foreignKeyName: "ticket_entitlements_registration_id_fkey"
             columns: ["registration_id"]
@@ -1337,6 +1467,13 @@ export type Database = {
           status?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "ticket_requests_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
+            referencedColumns: ["registration_id"]
+          },
           {
             foreignKeyName: "ticket_requests_registration_id_fkey"
             columns: ["registration_id"]
@@ -1394,6 +1531,13 @@ export type Database = {
             columns: ["ceremony_id"]
             isOneToOne: false
             referencedRelation: "ceremony_summaries"
+            referencedColumns: ["ceremony_id"]
+          },
+          {
+            foreignKeyName: "ticket_scan_events_ceremony_id_fkey"
+            columns: ["ceremony_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
             referencedColumns: ["ceremony_id"]
           },
           {
@@ -1500,6 +1644,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "ceremony_summaries"
             referencedColumns: ["ceremony_id"]
+          },
+          {
+            foreignKeyName: "tickets_ceremony_id_fkey"
+            columns: ["ceremony_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
+            referencedColumns: ["ceremony_id"]
+          },
+          {
+            foreignKeyName: "tickets_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "registration_overview"
+            referencedColumns: ["registration_id"]
           },
           {
             foreignKeyName: "tickets_registration_id_fkey"
@@ -1636,8 +1794,38 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
+      registration_overview: {
+        Row: {
+          award: string | null
+          ceremony_code: string | null
+          ceremony_id: string | null
+          ceremony_name: string | null
+          confirmed_at: string | null
+          declined_at: string | null
+          deferral_decided_at: string | null
+          deferral_decision_note: string | null
+          deferral_reason: string | null
+          deferral_requested_at: string | null
+          first_name: string | null
+          guest_tickets_required: number | null
+          last_name: string | null
+          programme_name: string | null
+          registration_id: string | null
+          search_text: string | null
+          status: string | null
+          student_number: string | null
+          tickets_held: number | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
+      admin_decide_deferral: {
+        Args: { p_approve: boolean; p_note: string; p_registration_id: string }
+        Returns: Json
+      }
       current_registration_ids: {
         Args: Record<PropertyKey, never>
         Returns: string[]
@@ -1649,6 +1837,10 @@ export type Database = {
       }
       current_student_id: { Args: Record<PropertyKey, never>; Returns: string }
       current_supplier_id: { Args: Record<PropertyKey, never>; Returns: string }
+      guest_places_available: {
+        Args: { p_ceremony_id: string }
+        Returns: number
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1664,6 +1856,48 @@ export type Database = {
       }
       is_supervisor: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_system_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      release_registration_tickets: {
+        Args: { p_registration_id: string }
+        Returns: number
+      }
+      simulate_message: {
+        Args: {
+          p_body: string
+          p_label: string
+          p_subject: string
+          p_user_id: string
+        }
+        Returns: undefined
+      }
+      student_cancel_ticket_request: {
+        Args: { p_request_id: string }
+        Returns: Json
+      }
+      student_confirm_attendance: {
+        Args: { p_guest_tickets: number; p_registration_id: string }
+        Returns: Json
+      }
+      student_decline_attendance: {
+        Args: { p_registration_id: string }
+        Returns: Json
+      }
+      student_request_additional_tickets: {
+        Args: { p_quantity: number; p_registration_id: string }
+        Returns: Json
+      }
+      student_request_deferral: {
+        Args: { p_reason: string; p_registration_id: string }
+        Returns: Json
+      }
+      write_audit: {
+        Args: {
+          p_action: string
+          p_details: Json
+          p_entity_id: string
+          p_entity_type: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role:
